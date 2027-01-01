@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PricingPlans from "@/components/PricingPlans";
+import PaddleInit from "@/components/PaddleInit";
 export const metadata = {
   title: "Pricing — Free, Pro $4 and Circle Plus $9",
   description: "ParhaiCircle pricing: Free $0 for one study circle up to 8 members, Pro $4/month for unlimited circles and advanced study plans, Circle Plus $9/month with mentor role and exports. Checkout by Paddle.",
@@ -15,6 +16,7 @@ export default function PricingPage() {
         Paid plans renew automatically each month until you cancel from Settings — no lock-in, and a
         14-day goodwill refund on your first payment (see the <Link href="/refund-policy">refund policy</Link>).
       </p>
+      <PaddleInit />
       <PricingPlans />
       <h2>How payment works</h2>
       <p>

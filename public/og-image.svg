@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#23215e"/>
+  <circle cx="230" cy="315" r="150" fill="none" stroke="#f5a623" stroke-width="14" stroke-dasharray="0.1 47" stroke-linecap="round"/>
+  <path d="M230 235 C205 212, 168 207, 145 217 L145 400 C168 390, 205 395, 230 418 C255 395, 292 390, 315 400 L315 217 C292 207, 255 212, 230 235 Z" fill="#ffffff"/>
+  <path d="M230 235 L230 418" stroke="#23215e" stroke-width="8"/>
+  <text x="450" y="285" font-family="Georgia, serif" font-size="92" font-weight="bold" fill="#ffffff">Parhai<tspan fill="#f5a623">Circle</tspan></text>
+  <text x="452" y="355" font-family="Arial, sans-serif" font-size="36" fill="#d6d8ff">Study circles, group sessions and a smart</text>
+  <text x="452" y="405" font-family="Arial, sans-serif" font-size="36" fill="#d6d8ff">day-by-day exam revision plan.</text>
+</svg>

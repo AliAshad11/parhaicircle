@@ -4,6 +4,17 @@ import Link from "next/link";
 import { PLANS_DISPLAY, planName } from "./siteData";
 import { useAuth } from "./AuthProvider";
 
+
+async function openPaddleOverlay(transactionId, clientToken) {
+  if (!transactionId || !clientToken) return false;
+  for (let i = 0; i < 50 && !window.Paddle; i++) await new Promise(r => setTimeout(r, 200));
+  if (!window.Paddle) return false;
+  if (clientToken.startsWith("test_")) window.Paddle.Environment.set("sandbox");
+  window.Paddle.Initialize({ token: clientToken });
+  window.Paddle.Checkout.open({ transactionId });
+  return true;
+}
+
 export default function PricingPlans() {
   const { user, loading } = useAuth();
   const [billing, setBilling] = useState(null);
@@ -23,6 +34,7 @@ export default function PricingPlans() {
         body: JSON.stringify({ plan: planId }),
       });
       const data = await res.json().catch(() => ({}));
+      if (res.ok && await openPaddleOverlay(data.transactionId, data.clientToken)) { setMessage("Paddle checkout opened. Your plan unlocks automatically after payment is confirmed."); return; }
       if (res.ok && data.url) { window.location.href = data.url; return; }
       setMessage(data.error || "Checkout could not be started. Please try again or contact us.");
     } catch { setMessage("Network error. Please try again."); }

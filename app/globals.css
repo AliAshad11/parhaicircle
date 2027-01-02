@@ -124,3 +124,13 @@ input,select,textarea{min-width:0}
   .hero .cta .btn{flex:1 1 100%}
   .btn{min-height:48px}
 }
+
+/* Dashboard mobile hardening (2027-01-02) */
+.row>*{min-width:0}
+.badge{overflow-wrap:break-word}
+@media(max-width:480px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .tabs button{flex:0 0 auto;min-height:48px}
+  .row .btn{flex:1 1 auto}
+  .card{padding:16px}
+}

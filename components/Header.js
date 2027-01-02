@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { useAuth } from "./AuthProvider";
 
@@ -16,6 +17,8 @@ export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isPlatformAdmin, refresh } = useAuth();
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [pathname]);
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     await refresh();
@@ -29,7 +32,10 @@ export default function Header() {
           <Logo size={40} />
           <span>Parhai<span className="accent">Circle</span></span>
         </Link>
-        <nav className="main" aria-label="Main navigation">
+        <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+          <span /><span /><span />
+        </button>
+        <nav className={`main${open ? " open" : ""}`} id="main-nav" aria-label="Main navigation">
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} className={pathname === href ? "active" : ""}>{label}</Link>
           ))}
